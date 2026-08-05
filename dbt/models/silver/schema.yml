@@ -1,0 +1,80 @@
+version: 2
+
+sources:
+  - name: projeto_dbt
+    database: PROJETO_DBT
+    schema: PUBLIC
+
+    tables:
+      - name: listagem_trabalho
+        description: "Tabela com vagas de trabalho extraídas da API Jobicy"
+
+        columns:
+          - name: ID
+            description: "Identificador único da vaga"
+            tests:
+              - unique
+              - not_null
+
+          - name: URL
+            description: "Link da vaga"
+
+          - name: jobSlug
+            quote: true
+            description: "Identificador textual da vaga"
+
+          - name: jobTitle
+            quote: true
+            description: "Título da vaga"
+
+          - name: companyName
+            quote: true
+            description: "Nome da empresa"
+
+          - name: companyLogo
+            quote: true
+            description: "Link do logotipo da empresa"
+
+          - name: jobIndustry
+            quote: true
+            description: "Área ou setor da vaga"
+
+          - name: jobType
+            quote: true
+            description: "Tipo de contratação"
+
+          - name: jobGeo
+            quote: true
+            description: "Localização da vaga"
+
+          - name: jobLevel
+            quote: true
+            description: "Nível de senioridade"
+
+          - name: jobExcerpt
+            quote: true
+            description: "Resumo da descrição da vaga"
+
+          - name: jobDescription
+            quote: true
+            description: "Descrição completa da vaga"
+
+          - name: pubDate
+            quote: true
+            description: "Data de publicação da vaga"
+
+          - name: salaryMin
+            quote: true
+            description: "Salário mínimo informado"
+
+          - name: salaryMax
+            quote: true
+            description: "Salário máximo informado"
+
+          - name: salaryCurrency
+            quote: true
+            description: "Moeda utilizada no salário"
+
+          - name: salaryPeriod
+            quote: true
+            description: "Período de pagamento do salário"
